@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+lib/
+.env
+*.log
+*.csv
+*.json
+*.jpg
+*.jpeg
+*.fit
+*.fits
+*.mp4
+*.mov
+*.avi
