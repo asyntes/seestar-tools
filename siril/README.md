@@ -103,8 +103,25 @@ A Siril command response includes `cmd`, `success`, `seconds`, and when the log 
 
 ## Autostart
 
-Siril 1.4.3 and later can run Python scripts at startup when the file begins with a contiguous block of comment lines that includes `# STARTUP_CAPABLE`, before any code or docstring (merge request !1001). `siril_bridge.py` starts with that marker, so Siril is allowed to treat it as startup-capable.
+Tested on Windows with Siril 1.4.5.
 
-The **Startup** checkbox in the Scripts UI is documented for scripts installed from the online scripts repository. Those selections are stored in the `gui.startup_scripts` preference (a list of script names).
+`siril_bridge.py` already has `# STARTUP_CAPABLE` as its first line. Siril 1.4.3 and later require that marker: a contiguous block of comment lines that includes `# STARTUP_CAPABLE`, before any code or docstring.
 
-For a script that only lives in a local Script Storage directory, this was not tested: whether that checkbox is offered, and whether putting the script name into `gui.startup_scripts` actually launches the bridge when Siril opens. If it does not start on launch, run `pyscript siril_bridge.py` from the console or the Scripts menu after Siril is open.
+The **Startup** checkbox under **Preferences → Scripts** only appears for scripts from the online scripts repository, so it cannot be used for this local script.
+
+The command `set gui.startup_scripts=...` is accepted, but Siril does not persist the value.
+
+What persists is an edit to the config file, made after Siril has quit. Close Siril completely first: it rewrites the file on exit. Back the file up, then edit it.
+
+- Windows: `%LOCALAPPDATA%\siril\config.1.4.ini`
+- Other operating systems: Siril's user config directory, file `config.<version>.ini`
+
+In the `[gui]` section, set `startup_scripts` to the absolute path of `siril_bridge.py`, followed by a semicolon. On Windows, backslashes in that value are doubled:
+
+```
+startup_scripts=C:\\Users\\<you>\\AppData\\Roaming\\siril\\scripts\\siril_bridge.py;
+```
+
+Reopen Siril. After the Python virtual environment is set up, the bridge starts and logs that it is listening. Check with `.\send.ps1 "ping"`.
+
+To disable autostart, close Siril and empty that value.
