@@ -27,6 +27,7 @@ python smb_copy_once.py --host 192.168.1.39 --dest "D:\Seestar S50 Pro"
 - `seestar_logger.py` — Alpaca logger (Python 3.12, standard library only)
 - `seestar_paths.py` — local folder mapping (configurable aliases and suffixes)
 - `smb_copy_once.py` — optional userspace SMB guest copy when Windows blocks guest shares
+- [`siril/`](siril/README.md) — local Siril command bridge (`siril_bridge`)
 - CSV/JSON logs default to `<dest>\logs\`
 - Photos and videos default to `<dest>\<Object>\Photos\` and `...\Videos\`
 
@@ -85,6 +86,10 @@ pip install -r requirements.txt
 ```
 
 `smb_copy_once.py` will also look for a local `lib\` folder next to the script if you vendor packages there. That folder is gitignored and must not be committed.
+
+## Siril bridge
+
+[`siril/siril_bridge.py`](siril/siril_bridge.py) runs inside an open Siril session and accepts commands from a client on this PC. Install, usage, and security notes are in [siril/README.md](siril/README.md).
 
 ## Notes
 
